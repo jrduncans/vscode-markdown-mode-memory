@@ -58,7 +58,7 @@ jobs:
           fi
 
       - name: Check formatting and lint
-        run: hk check --all --no-fail-fast
+        run: hk check --all --no-fail-fast --github-annotations
 
       - name: Compile and test
         run: npm run check
