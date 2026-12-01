@@ -41,8 +41,8 @@ version. Renovate leaves these major updates to be made by hand.
 - Code: Prettier, ESLint, knip (unused files, exports, and dependencies), and
   sort-package-json
 - Markdown: rumdl (configured in `.rumdl.toml`)
-- GitHub Actions: jactionlint and pinact (actions are pinned to commit
-  SHAs)
+- GitHub Actions: jactionlint (actions are pinned to commit SHAs with a
+  version comment)
 - Tool configuration: `mise fmt` and pkl
 
 Check or fix every file with:
