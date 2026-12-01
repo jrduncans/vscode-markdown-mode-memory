@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  // hk.pkl runs these (through node_modules/.bin, see mise.toml), which knip
+  // can't see.
+  "ignoreDependencies": ["prettier", "sort-package-json"]
+}
