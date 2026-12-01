@@ -1,5 +1,8 @@
 [tools]
 node = "24"
+# The package manager. Keep it the same as packageManager in package.json;
+# Renovate bumps both.
+pnpm = "12.24.0"
 # hk and the linters its steps run. hk.pkl imports hk's modules via hk: URIs, so it needs no update on hk upgrades.
 hk = "2.15.0"
 pkl = "0.33.1"

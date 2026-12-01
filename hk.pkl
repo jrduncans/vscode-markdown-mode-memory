@@ -23,7 +23,7 @@ local linters = new Mapping<String, Step> {
 
   // TypeScript / JavaScript / JSON / YAML / Markdown
   ["prettier"] = Builtins.prettier
-  // Type-aware rules from eslint.config.mjs; they need `npm ci` for typescript-eslint.
+  // Type-aware rules from eslint.config.mjs; they need `pnpm install` for typescript-eslint.
   ["eslint"] = (Builtins.eslint) {
     glob = List("src/**/*.ts", "test/**/*.ts")
   }
@@ -60,8 +60,8 @@ hooks {
   ["pre-push"] {
     steps {
       // Compiles to dist/, type-checks the tests and runs the unit tests.
-      ["npm_check"] = new Step {
-        check = new CommandSpec { command = "npm run check"; effect = "write" }
+      ["pnpm_check"] = new Step {
+        check = new CommandSpec { command = "pnpm run check"; effect = "write" }
       }
       // Queries the OSV database, so it runs here rather than per commit.
       ["osv_scanner"] = Builtins.osv_scanner

@@ -8,16 +8,16 @@ Requirements:
 - Visual Studio Code 1.131 or later
 
 `mise.toml` pins every tool the project uses: Node.js, and hk with the linters
-it runs. Install them and the npm dependencies, then validate the extension:
+it runs. Install them and the dependencies, then validate the extension:
 
 ```sh
 mise install
-npm ci --omit=optional
+pnpm install
 hk check --all
-npm run check
+pnpm run check
 ```
 
-`npm run check` compiles the extension, type-checks the tests, and executes the
+`pnpm run check` compiles the extension, type-checks the tests, and executes the
 unit test suite.
 
 ### Node.js version
@@ -53,13 +53,13 @@ hk fix --all
 ```
 
 Run `hk install --mise` to install the git hooks. On commit, hk checks and fixes
-staged files and refuses commits to `main`. On push, it runs `npm run check` and,
-when `package-lock.json` changed, scans it with osv-scanner. CI runs
+staged files and refuses commits to `main`. On push, it runs `pnpm run check` and,
+when `pnpm-lock.yaml` changed, scans it with osv-scanner. CI runs
 `hk check --all`.
 
 ESLint's type-aware rules load `typescript-eslint` from the project's
-dependencies, so run `npm ci` before linting. Run hk directly rather than from
-an npm script: `npm run` puts `node_modules/.bin` first on `PATH`, so hk would
+dependencies, so run `pnpm install` before linting. Run hk directly rather than from
+a package script: `pnpm run` puts `node_modules/.bin` first on `PATH`, so hk would
 pick up the ESLint that `typescript-eslint` installs instead of the one pinned
 in `mise.toml`.
 
@@ -68,13 +68,13 @@ Press `F5` in Visual Studio Code to launch an Extension Development Host for man
 Build an installable package with:
 
 ```sh
-npm run package:vsix
+pnpm run package:vsix
 ```
 
 ## Releases
 
 Releases are created from GitHub Releases. Before publishing a release, update
-`package.json`, `package-lock.json`, and `CHANGELOG.md`, then merge the version
+`package.json` and `CHANGELOG.md`, then merge the version
 change to `main` and create a GitHub Release tagged `v<package-version>` from
 that commit. For example, package version `0.2.0` requires the tag `v0.2.0`.
 

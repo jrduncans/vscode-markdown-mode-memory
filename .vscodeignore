@@ -10,7 +10,9 @@ mise.toml
 .prettierrc.json
 .prettierignore
 .rumdl.toml
-package-lock.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+renovate.json
 tsconfig.json
 tsconfig.test.json
 **/*.map
