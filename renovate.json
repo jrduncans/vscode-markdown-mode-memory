@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>jrduncans/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Major versions of @types/node and TypeScript are updated by hand.",
+      "matchPackageNames": ["@types/node", "typescript"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Keep the API typings aligned with engines.vscode. Update both together deliberately when raising the minimum supported VS Code version.",
+      "matchPackageNames": ["@types/vscode"],
+      "enabled": false
+    }
+  ]
+}

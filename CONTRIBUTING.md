@@ -31,7 +31,7 @@ unit test suite.
 - Code: Prettier, ESLint, knip (unused files, exports, and dependencies), and
   sort-package-json
 - Markdown: rumdl (configured in `.rumdl.toml`)
-- GitHub Actions and Dependabot: jactionlint, zizmor, and pinact (actions are
+- GitHub Actions: jactionlint, zizmor, and pinact (actions are
   pinned to commit SHAs)
 - Tool configuration: `mise fmt` and pkl
 
