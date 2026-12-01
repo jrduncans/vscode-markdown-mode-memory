@@ -33,6 +33,9 @@ jobs:
         with:
           version: 2026.12.0
 
+      - name: Verify mise.lock covers every tool and platform
+        run: mise lock --check
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
