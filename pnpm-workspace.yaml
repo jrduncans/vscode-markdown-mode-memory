@@ -1,0 +1,25 @@
+# pnpm settings (pnpm reads only auth and registry settings from .npmrc).
+
+# Resolve only versions published at least 3 days ago, matching Renovate's
+# minimumReleaseAge. Setting it makes it strict: an install fails instead of
+# falling back to an older version. In minutes. An urgent security fix younger
+# than this can be let through with minimumReleaseAgeExclude.
+minimumReleaseAge: 4320
+
+# Fail when a release has weaker publishing evidence (trusted publisher,
+# provenance) than earlier releases of the same package, as a release made
+# with a stolen token usually would.
+trustPolicy: no-downgrade
+
+# pnpm runs no dependency's install scripts unless allowed here, and fails the
+# install when one is neither allowed nor denied. tsx needs esbuild's binary;
+# @vscode/vsce-sign's is only for signing when publishing to the Marketplace,
+# which this repository doesn't do.
+allowBuilds:
+  esbuild: true
+  "@vscode/vsce-sign": false
+
+# Patches a vulnerable development dependency: @vscode/vsce asks for
+# minimatch ^10.2.6, which has known advisories.
+overrides:
+  "@vscode/vsce>minimatch": ^11.0.9

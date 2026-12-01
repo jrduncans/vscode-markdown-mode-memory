@@ -34,7 +34,7 @@ jobs:
           version: 2026.12.0
 
       - name: Install dependencies
-        run: npm ci --omit=optional
+        run: pnpm install --frozen-lockfile
 
       - name: Validate hk configuration
         run: hk validate
@@ -43,7 +43,7 @@ jobs:
         run: hk check --all --no-fail-fast --github-annotations
 
       - name: Compile and test
-        run: npm run check
+        run: pnpm run check
 
       - name: Build VSIX
-        run: npm run package:vsix
+        run: pnpm run package:vsix
