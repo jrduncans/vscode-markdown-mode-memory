@@ -3,13 +3,20 @@
   "extends": ["github>jrduncans/renovate-config"],
   "packageRules": [
     {
-      "description": "Major versions of @types/node and TypeScript are updated by hand.",
+      "description": "The tooling Node major in mise.toml tracks the Node bundled with the minimum supported VS Code (engines.vscode), so tests run on the extension's oldest runtime. Raise it by hand together with engines.vscode, @types/vscode, and @types/node.",
+      "matchManagers": ["mise"],
+      "matchPackageNames": ["node"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Major versions of @types/node and TypeScript are updated by hand. @types/node's major tracks the Node bundled with the minimum supported VS Code, like node in mise.toml.",
       "matchPackageNames": ["@types/node", "typescript"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     },
     {
-      "description": "Keep the API typings aligned with engines.vscode. Update both together deliberately when raising the minimum supported VS Code version.",
+      "description": "Keep the API typings aligned with engines.vscode. Update both together deliberately when raising the minimum supported VS Code version, and move node in mise.toml and @types/node to the Node major that VS Code version bundles.",
       "matchPackageNames": ["@types/vscode"],
       "enabled": false
     }

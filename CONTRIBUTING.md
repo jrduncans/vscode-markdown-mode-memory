@@ -20,6 +20,16 @@ npm run check
 `npm run check` compiles the extension, type-checks the tests, and executes the
 unit test suite.
 
+### Node.js version
+
+The extension runs on the Node.js bundled with VS Code, so the Node.js major in
+`mise.toml` matches the one bundled with the minimum supported VS Code
+(`engines.vscode` in `package.json`). That way the tests run on the extension's
+oldest supported runtime. When raising the minimum VS Code version, update these
+together: `engines.vscode`, `@types/vscode`, `@types/node`, and `node` in
+`mise.toml`. VS Code's `.nvmrc` at the matching release tag shows its Node.js
+version. Renovate leaves these major updates to be made by hand.
+
 ### Linting and formatting
 
 [hk](https://hk.jdx.dev) runs these checks (configured in `hk.pkl`):
