@@ -1,18 +1,28 @@
+[settings]
+# Record exact versions and checksums in mise.lock; CI installs with --locked.
+lockfile = true
+# Lock only where tools are installed: CI (linux-x64) and local development
+# (macos-arm64).
+lockfile_platforms = ["linux-x64", "macos-arm64"]
+
 [tools]
-node = "24"
+# Pinned to an exact version so mise.lock pins it too. The major tracks the Node
+# bundled with the minimum supported VS Code (see renovate.json).
+node = "24.22.3"
 # The package manager. Keep it the same as packageManager in package.json;
 # Renovate bumps both.
 pnpm = "12.24.0"
-# hk and the linters its steps run. hk.pkl imports hk's modules via hk: URIs, so it needs no update on hk upgrades.
+# hk and the linters its steps run. ESLint, Prettier, knip and sort-package-json
+# come from the project's node_modules (see [env]), so they always match
+# package.json. hk.pkl imports hk's modules via hk: URIs, so it needs no update on hk upgrades.
 hk = "2.15.0"
 pkl = "0.33.1"
-"npm:eslint" = "10.16.0"
-"npm:prettier" = "3.10.1"
-"npm:sort-package-json" = "4.1.0"
-"npm:knip" = "6.49.0"
 jactionlint = "2.7.0"
 pinact = "5.0.2"
 gitleaks = "8.30.1"
 typos = "1.52.2"
 rumdl = "0.3.8"
 osv-scanner = "2.7.1"
+
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
