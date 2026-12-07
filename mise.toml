@@ -8,10 +8,10 @@ lockfile_platforms = ["linux-x64", "macos-arm64"]
 [tools]
 # Pinned to an exact version so mise.lock pins it too. The major tracks the Node
 # bundled with the minimum supported VS Code (see renovate.json).
-node = "24.22.3"
+node = "24.23.0"
 # The package manager. Keep it the same as packageManager in package.json;
 # Renovate bumps both.
-pnpm = "12.24.0"
+pnpm = "12.26.0"
 # hk and the linters its steps run. ESLint, Prettier, knip and sort-package-json
 # come from the project's node_modules (see [env]), so they always match
 # package.json. hk.pkl imports hk's modules via hk: URIs, so it needs no update on hk upgrades.
@@ -19,10 +19,10 @@ hk = "2.15.0"
 pkl = "0.33.1"
 jactionlint = "2.7.0"
 gitleaks = "8.30.1"
-typos = "1.52.2"
-rumdl = "0.3.8"
+typos = "1.53.0"
+rumdl = "0.3.10"
 osv-scanner = "2.7.1"
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 
 [env]
 _.path = ["{{config_root}}/node_modules/.bin"]
