@@ -22,4 +22,4 @@ allowBuilds:
 # Patches a vulnerable development dependency: @vscode/vsce asks for
 # minimatch ^10.2.6, which has known advisories.
 overrides:
-  "@vscode/vsce>minimatch": ^11.0.9
+  "@vscode/vsce>minimatch": ^11.0.10
