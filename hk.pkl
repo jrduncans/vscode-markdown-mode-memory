@@ -32,17 +32,13 @@ local linters = new Mapping<String, Step> {
   ["rumdl"] = Builtins.rumdl
 
   // GitHub Actions workflows
-  ["jactionlint"] = Builtins.jactionlint
+  ["arbitre"] = Builtins.arbitre
 
   // Tool configuration
   ["mise"] = Builtins.mise
-  // Plain pkl can't resolve the hk: URIs above, so hand them to `hk read`.
-  ["pkl"] = (Builtins.pkl) {
-    check {
-      command = "pkl eval --external-module-reader 'hk=hk read' {{files}} >/dev/null"
-    }
-  }
+  ["pkl"] = Builtins.pkl
   ["pkl_format"] = Builtins.pkl_format
+  ["hk_validate"] = Builtins.hk_validate
 }
 
 steps = linters
@@ -57,6 +53,9 @@ hooks {
   }
   ["pre-push"] {
     steps {
+      // Secrets in any pushed commit, including one a later commit removes. hk
+      // fails a push of several refs at once: push one at a time.
+      ["gitleaks"] = (Builtins.gitleaks) { scan = "commits" }
       // Compiles to dist/, type-checks the tests and runs the unit tests.
       ["pnpm_check"] = new Step {
         check = new CommandSpec { command = "pnpm run check"; effect = "write" }
