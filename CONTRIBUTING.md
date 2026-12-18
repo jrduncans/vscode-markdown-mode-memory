@@ -41,7 +41,7 @@ version. Renovate leaves these major updates to be made by hand.
 - Code: Prettier, ESLint, knip (unused files, exports, and dependencies), and
   sort-package-json
 - Markdown: rumdl (configured in `.rumdl.toml`)
-- GitHub Actions: jactionlint (actions are pinned to commit SHAs with a
+- GitHub Actions: arbitre (actions are pinned to commit SHAs with a
   version comment)
 - Tool configuration: `mise fmt` and pkl
 
@@ -53,9 +53,9 @@ hk fix --all
 ```
 
 Run `hk install --mise` to install the git hooks. On commit, hk checks and fixes
-staged files and refuses commits to `main`. On push, it runs `pnpm run check` and,
-when `pnpm-lock.yaml` changed, scans it with osv-scanner. CI runs
-`hk check --all`.
+staged files and refuses commits to `main`. On push, it scans the pushed commits
+for secrets, runs `pnpm run check` and, when `pnpm-lock.yaml` changed, scans it
+with osv-scanner. CI runs `hk check --all`.
 
 ESLint's type-aware rules load `typescript-eslint` from the project's
 dependencies, so run `pnpm install` before linting. Run hk directly rather than from

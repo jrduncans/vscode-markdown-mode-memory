@@ -15,9 +15,9 @@ pnpm = "12.29.0"
 # hk and the linters its steps run. ESLint, Prettier, knip and sort-package-json
 # come from the project's node_modules (see [env]), so they always match
 # package.json. hk.pkl imports hk's modules via hk: URIs, so it needs no update on hk upgrades.
-hk = "2.16.0"
+hk = "2.18.0"
 pkl = "0.33.1"
-jactionlint = "2.7.1"
+arbitre = "3.0.0"
 gitleaks = "8.30.1"
 typos = "1.53.0"
 rumdl = "0.4.2"
