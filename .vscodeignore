@@ -19,3 +19,5 @@ tsconfig.test.json
 **/*.ts
 node_modules/**
 .rumdl_cache/**
+.agents/**
+.claude/**
