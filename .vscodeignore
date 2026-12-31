@@ -19,3 +19,8 @@ tsconfig.test.json
 **/*.ts
 node_modules/**
 .rumdl_cache/**
+.agents/**
+.claude/**
+_typos.toml
+knip.jsonc
+mise.lock
