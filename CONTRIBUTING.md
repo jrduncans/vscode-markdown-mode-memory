@@ -37,7 +37,7 @@ version. Renovate leaves these major updates to be made by hand.
 - File hygiene: trailing whitespace, final newlines, line endings, byte order
   marks, merge-conflict markers, case conflicts, broken symlinks, shebangs, and
   large files
-- Secrets and spelling: gitleaks and typos
+- Secrets and spelling: Betterleaks and typos
 - Code: Prettier, ESLint, knip (unused files, exports, and dependencies), and
   sort-package-json
 - Markdown: rumdl (configured in `.rumdl.toml`)

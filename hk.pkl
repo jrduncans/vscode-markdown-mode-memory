@@ -18,7 +18,7 @@ local linters = new Mapping<String, Step> {
   ["check_added_large_files"] = Builtins.check_added_large_files
 
   // Secrets and spelling
-  ["gitleaks"] = Builtins.gitleaks
+  ["betterleaks"] = Builtins.betterleaks
   ["typos"] = Builtins.typos
 
   // TypeScript / JavaScript / JSON / YAML / Markdown
@@ -55,7 +55,7 @@ hooks {
     steps {
       // Secrets in any pushed commit, including one a later commit removes. hk
       // fails a push of several refs at once: push one at a time.
-      ["gitleaks"] = (Builtins.gitleaks) { scan = "commits" }
+      ["betterleaks"] = (Builtins.betterleaks) { scan = "commits" }
       // Compiles to dist/, type-checks the tests and runs the unit tests.
       ["pnpm_check"] = new Step {
         check = new CommandSpec { command = "pnpm run check"; effect = "write" }
